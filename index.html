@@ -2698,15 +2698,16 @@ function ensureUuid(value) {
         gallery: tempGallery
       };
 
-      if (db) {
-        const payload = { ...updated };
-        if (typeof payload.id === 'string' && !payload.id.includes('-')) delete payload.id;
-        const { data, error } = await db.from('portfolio_projects').upsert(payload).select().single();
-        if (error) {
-          showToast('Error al guardar en Supabase');
-          return;
-        }
-        projects[editingIndex] = data;
+     if (db) {
+  const payload = { ...updated };
+  payload.id = ensureUuid(payload.id);
+  const { data, error } = await db.from('portfolio_projects').upsert(payload).select().single();
+  if (error) {
+    showToast('Error al guardar en Supabase');
+    return;
+  }
+  projects[editingIndex] = data;
+}
       } else {
         projects[editingIndex] = updated;
         localStorage.setItem('mp_portfolio_projects', JSON.stringify(projects));
@@ -2864,14 +2865,16 @@ function ensureUuid(value) {
         photos: tempColPhotos
       };
 
-      if (db) {
-        const payload = { ...updated };
-        if (typeof payload.id === 'string' && !payload.id.includes('-')) delete payload.id;
-        const { data, error } = await db.from('portfolio_gallery_collections').upsert(payload).select().single();
-        if (error) {
-          showToast('Error al guardar en Supabase');
-          return;
-        }
+if (db) {
+  const payload = { ...updated };
+  payload.id = ensureUuid(payload.id);
+  const { data, error } = await db.from('portfolio_gallery_collections').upsert(payload).select().single();
+  if (error) {
+    showToast('Error al guardar en Supabase');
+    return;
+
+  }
+}
         galleryCollections[editingColIndex] = data;
       } else {
         galleryCollections[editingColIndex] = updated;
