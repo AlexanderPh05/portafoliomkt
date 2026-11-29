@@ -48,8 +48,8 @@ header{position:fixed;top:0;left:0;width:100%;padding:calc(20px + env(safe-area-
 .accordion-gallery{display:flex;gap:10px;width:100%;height:68vh}
 .accordion-card{position:relative;flex:.92;height:100%;overflow:hidden;cursor:pointer;border-radius:var(--radius-card);transition:flex .82s cubic-bezier(.25,1,.5,1),transform .5s var(--ease-editorial);background-color:var(--bg-secondary);will-change:flex}
 .accordion-card.expanded{flex:3.85}
-.accordion-card img{width:100%;height:100%;object-fit:cover;border-radius:inherit;filter:grayscale(10%) contrast(1.03);transform:scale(1.06);transition:transform .95s cubic-bezier(.25,1,.5,1),filter .6s ease;will-change:transform}
-.accordion-card:hover img,.accordion-card.expanded img{transform:scale(1);filter:grayscale(0)}
+.accordion-card img,.accordion-card video{width:100%;height:100%;object-fit:cover;border-radius:inherit;filter:grayscale(10%) contrast(1.03);transform:scale(1.06);transition:transform .95s cubic-bezier(.25,1,.5,1),filter .6s ease;will-change:transform}
+.accordion-card:hover img,.accordion-card.expanded img,.accordion-card:hover video,.accordion-card.expanded video{transform:scale(1);filter:grayscale(0)}
 .accordion-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.58) 0%,rgba(0,0,0,.08) 42%,transparent 100%);opacity:0;transition:opacity .45s ease;pointer-events:none}
 .accordion-card.expanded::after{opacity:1}
 .card-overlay-info{position:absolute;bottom:22px;left:22px;right:22px;z-index:2;color:#fff;opacity:0;transform:translateY(14px);transition:opacity .42s ease .16s,transform .6s cubic-bezier(.25,1,.5,1) .16s;pointer-events:none;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
@@ -69,13 +69,13 @@ header{position:fixed;top:0;left:0;width:100%;padding:calc(20px + env(safe-area-
 .gallery-hub-hint{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-top:22px}
 .card-stack-stage{position:relative;width:min(440px,84vw);height:min(460px,56vh);perspective:1400px;display:flex;align-items:center;justify-content:center}
 .stack-card{position:absolute;width:100%;height:100%;border-radius:18px;overflow:hidden;background-color:var(--bg-secondary);box-shadow:0 24px 60px rgba(0,0,0,.22);cursor:pointer;transform-origin:center bottom;transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .55s ease,filter .55s ease,box-shadow .45s ease;will-change:transform,opacity}
-.stack-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease-editorial)}
+.stack-card img,.stack-card video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease-editorial)}
 .stack-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.62) 0%,rgba(0,0,0,.05) 48%,transparent 100%);pointer-events:none}
 .stack-card-caption{position:absolute;bottom:20px;left:22px;right:22px;z-index:2;color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 .stack-card-caption span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.78}
 .stack-card-caption h3{font-size:22px;font-weight:400;letter-spacing:-.02em;margin-top:2px}
 .stack-card-pill{font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap}
-.stack-card:hover img{transform:scale(1.03)}
+.stack-card:hover img,.stack-card:hover video{transform:scale(1.03)}
 .stack-dots{position:fixed;right:28px;top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:10px;z-index:30}
 #view-gallery-hub.active ~ .stack-dots,body.hub-active .stack-dots{display:flex}
 .stack-dot{width:7px;height:7px;border-radius:999px;background:var(--text-muted);opacity:.45;transition:all .35s var(--ease-editorial)}
@@ -94,13 +94,14 @@ header{position:fixed;top:0;left:0;width:100%;padding:calc(20px + env(safe-area-
 .bento-row-2-asym-rev{display:grid;grid-template-columns:1fr 1.55fr;gap:18px}
 .bento-row-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .bento-photo-item{position:relative;height:410px;border-radius:16px;overflow:hidden;background-color:var(--bg-secondary);cursor:zoom-in}
-.bento-photo-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .75s var(--ease-editorial)}
-.bento-photo-item:hover img{transform:scale(1.035)}
+.bento-photo-item img,.bento-photo-item video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .75s var(--ease-editorial)}
+.bento-photo-item:hover img,.bento-photo-item:hover video{transform:scale(1.035)}
 .bento-photo-meta{position:absolute;bottom:14px;left:16px;right:16px;padding:8px 12px;border-radius:10px;background:rgba(20,20,19,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:11px;opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s var(--ease-editorial);pointer-events:none}
 .bento-photo-item:hover .bento-photo-meta{opacity:1;transform:translateY(0)}
 .photo-lightbox{position:fixed;inset:0;background:rgba(12,12,11,.94);z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;opacity:0;pointer-events:none;transition:opacity .35s var(--ease-editorial)}
 .photo-lightbox.open{opacity:1;pointer-events:auto}
-.photo-lightbox img{max-width:90vw;max-height:78vh;object-fit:contain;border-radius:12px;box-shadow:0 24px 64px rgba(0,0,0,.5)}
+#lightboxMedia{display:flex;justify-content:center;align-items:center}
+.photo-lightbox img,.photo-lightbox video{background:#000;max-width:90vw;max-height:78vh;object-fit:contain;border-radius:12px;box-shadow:0 24px 64px rgba(0,0,0,.5)}
 .lightbox-bar{display:flex;align-items:center;justify-content:space-between;width:min(90vw,900px);margin-top:18px;color:#EAE7E1;font-size:12px;gap:12px;flex-wrap:wrap}
 .lightbox-controls{display:flex;gap:10px}
 .lightbox-btn{padding:8px 14px;border-radius:999px;border:1px solid rgba(234,231,225,.25);color:#EAE7E1;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
@@ -114,18 +115,21 @@ header{position:fixed;top:0;left:0;width:100%;padding:calc(20px + env(safe-area-
 .meta-label{color:var(--text-muted)}
 .case-summary{font-size:clamp(19px,2.3vw,30px);font-weight:400;line-height:1.34;letter-spacing:-.02em}
 .case-hero-media{width:100%;height:75vh;overflow:hidden;margin-bottom:72px;border-radius:var(--radius-card);background:var(--bg-secondary)}
-.case-hero-media img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.case-hero-media img,.case-hero-media video{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .case-approach{max-width:540px;margin-bottom:64px}
 .case-approach h4{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:14px}
 .case-approach p{font-size:18px;line-height:1.5;letter-spacing:-.01em}
 .case-bento-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:96px}
-.case-bento-grid img{width:100%;height:520px;object-fit:cover;border-radius:var(--radius-img)}
-.case-bento-grid img:nth-child(even){margin-top:120px}
+.case-bento-grid img,.case-bento-grid video{width:100%;height:520px;object-fit:cover;border-radius:var(--radius-img)}
+.case-bento-grid img:nth-child(even),.case-bento-grid video:nth-child(even){margin-top:120px}
 .next-project-footer{border-top:1px solid var(--border-color);padding-top:40px;cursor:pointer}
 .next-project-footer span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
 .next-project-footer h2{font-size:clamp(44px,8vw,112px);font-weight:400;letter-spacing:-.04em;text-transform:lowercase;margin-top:8px;transition:transform .4s var(--ease-editorial)}
 .next-project-footer:hover h2{transform:translateX(16px)}
 
+.case-hero-media,.case-bento-grid img,.case-bento-grid video{cursor:zoom-in}
+.meta-edit-row{display:grid;grid-template-columns:1fr 2fr auto;gap:8px;margin-bottom:8px;align-items:center}
+.meta-edit-row button{width:34px;height:34px;border-radius:50%;border:1px solid var(--border-color);font-size:11px}
 /* INDICE */
 .page-huge-title{font-size:clamp(42px,6vw,76px);font-weight:400;letter-spacing:-.035em;margin-bottom:44px;text-transform:lowercase}
 .index-table-header{display:grid;grid-template-columns:70px 2fr 1.5fr 70px;padding-bottom:14px;border-bottom:1px solid var(--border-color);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
@@ -137,7 +141,7 @@ header{position:fixed;top:0;left:0;width:100%;padding:calc(20px + env(safe-area-
 .index-year{text-align:right}
 .floating-preview{position:fixed;width:240px;height:280px;pointer-events:none;z-index:50;opacity:0;border-radius:var(--radius-img);transform:scale(.92);transition:opacity .25s ease,transform .35s var(--ease-editorial);overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.18)}
 .floating-preview.visible{opacity:1;transform:scale(1)}
-.floating-preview img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.floating-preview img,.floating-preview video{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 
 /* PERFIL */
 .profile-statement{font-size:clamp(20px,2.7vw,34px);font-weight:400;line-height:1.36;letter-spacing:-.02em;max-width:960px;margin-bottom:72px}
@@ -159,10 +163,10 @@ header{position:fixed;top:0;left:0;width:100%;padding:calc(20px + env(safe-area-
 .menu-card-title{font-size:32px;font-weight:400;letter-spacing:-.03em;margin-top:10px;text-transform:lowercase}
 .menu-card-preview{margin-top:18px;flex:1;overflow:hidden}
 .mini-strips{display:flex;gap:4px;height:100%}
-.mini-strips img{flex:1;height:100%;min-width:0;object-fit:cover;border-radius:8px}
+.mini-strips img,.mini-strips video{flex:1;height:100%;min-width:0;object-fit:cover;border-radius:8px}
 .mini-gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;height:100%}
-.mini-gallery-grid img{width:100%;height:100%;object-fit:cover;border-radius:7px}
-.mini-gallery-grid img:first-child{grid-column:span 2}
+.mini-gallery-grid img,.mini-gallery-grid video{width:100%;height:100%;object-fit:cover;border-radius:7px}
+.mini-gallery-grid>:first-child{grid-column:span 2}
 .mini-index-list{border-top:1px solid var(--border-color);font-size:15px;line-height:1.85}
 .mini-index-list div{border-bottom:1px solid var(--border-color);display:flex;gap:14px}
 .mini-index-list span{font-size:9px;color:var(--text-muted)}
@@ -185,7 +189,7 @@ header{position:fixed;top:0;left:0;width:100%;padding:calc(20px + env(safe-area-
 .admin-project-list{display:flex;flex-direction:column;gap:10px}
 .admin-proj-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--radius-img);background:var(--bg-elevated);border:1px solid var(--border-color);cursor:pointer;transition:border-color .2s ease}
 .admin-proj-item.selected{border-color:var(--text-primary)}
-.admin-proj-item img{width:48px;height:48px;border-radius:8px;object-fit:cover}
+.admin-proj-item img,.admin-proj-item video{width:48px;height:48px;border-radius:8px;object-fit:cover}
 .admin-editor-card{background:var(--bg-elevated);border:1px solid var(--border-color);border-radius:var(--radius-card);padding:28px}
 .form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
 .form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
@@ -196,7 +200,7 @@ header{position:fixed;top:0;left:0;width:100%;padding:calc(20px + env(safe-area-
 .file-upload-label{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:10px;background:var(--bg-secondary);font-size:11px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
 .gallery-admin-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
 .gallery-admin-thumb{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;border:1px solid var(--border-color);background:var(--bg-primary)}
-.gallery-admin-thumb img{width:100%;height:100%;object-fit:cover}
+.gallery-admin-thumb img,.gallery-admin-thumb video{width:100%;height:100%;object-fit:cover}
 .gallery-admin-thumb button{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.72);color:#fff;width:24px;height:24px;border-radius:50%;font-size:11px}
 .gallery-admin-caption-input{position:absolute;bottom:0;left:0;right:0;width:100%;border:none;background:rgba(15,15,14,.78);color:#fff;font-size:10px;padding:5px 8px;outline:none}
 .toast-status{position:fixed;bottom:24px;right:24px;background:var(--text-primary);color:var(--bg-primary);padding:12px 20px;border-radius:999px;font-size:11px;letter-spacing:.05em;text-transform:uppercase;z-index:1000;opacity:0;transform:translateY(10px);transition:all .3s ease;pointer-events:none;max-width:90vw}
@@ -221,8 +225,9 @@ header{grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(14px +
 .bento-photo-item{height:290px}
 .case-meta-grid,.case-bento-grid,.profile-bottom-grid,.admin-grid,.form-grid-2{grid-template-columns:1fr}
 .case-hero-media{height:46vh;margin-bottom:44px}
-.case-bento-grid img{height:300px}
-.case-bento-grid img:nth-child(even){margin-top:0}
+.meta-edit-row{grid-template-columns:1fr 1fr auto}
+.case-bento-grid img,.case-bento-grid video{height:300px}
+.case-bento-grid img:nth-child(even),.case-bento-grid video:nth-child(even){margin-top:0}
 .index-table-header,.index-row{grid-template-columns:38px 1fr auto}
 .index-discipline{text-align:right;font-size:9px}
 .index-year,.floating-preview{display:none!important}
@@ -293,7 +298,7 @@ header{grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(14px +
 </section>
 
 <div class="photo-lightbox" id="photoLightbox" onclick="closeLightboxOnBackdrop(event)">
-  <img id="lightboxImg" src="" alt="Vista ampliada" />
+  <div id="lightboxMedia"></div>
   <div class="lightbox-bar">
     <span id="lightboxCaption">—</span>
     <div class="lightbox-controls">
@@ -309,15 +314,10 @@ header{grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(14px +
   <div class="case-kicker" id="caseKicker">01 — PERFORMANCE</div>
   <h1 class="case-title" id="caseTitle">proyecto</h1>
   <div class="case-meta-grid">
-    <div class="meta-table">
-      <div class="meta-row"><span class="meta-label">CLIENT</span><span id="caseClient">—</span></div>
-      <div class="meta-row"><span class="meta-label">YEAR</span><span id="caseYear">2026</span></div>
-      <div class="meta-row"><span class="meta-label">ROLE</span><span id="caseRole">—</span></div>
-      <div class="meta-row"><span class="meta-label">SERVICES</span><span id="caseServices">—</span></div>
-    </div>
+    <div class="meta-table" id="caseMetaTable"></div>
     <p class="case-summary" id="caseSummary"></p>
   </div>
-  <div class="case-hero-media"><img id="caseHeroImg" src="" alt="Case Study Visual" /></div>
+  <div class="case-hero-media" id="caseHeroMedia"></div>
   <div class="case-approach">
     <h4>APPROACH & RESULTS</h4>
     <p id="caseApproach"></p>
@@ -338,7 +338,7 @@ header{grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(14px +
   <div class="index-list" id="indexList"></div>
 </section>
 
-<div class="floating-preview" id="floatingPreview"><img id="floatingPreviewImg" src="" alt="Preview" /></div>
+<div class="floating-preview" id="floatingPreview"></div>
 
 <!-- PERFIL -->
 <section id="view-profile" class="view-section">
@@ -405,29 +405,26 @@ header{grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(14px +
           <div class="form-group"><label>Subtítulo Acordeón (ej. Real Estate, 2026)</label><input type="text" id="edCategory" /></div>
           <div class="form-group"><label>Disciplina Índice (ej. PAID MEDIA)</label><input type="text" id="edDiscipline" /></div>
         </div>
-        <div class="form-grid-2">
-          <div class="form-group"><label>Cliente</label><input type="text" id="edClient" /></div>
-          <div class="form-group"><label>Año</label><input type="text" id="edYear" /></div>
-        </div>
-        <div class="form-grid-2">
-          <div class="form-group"><label>Rol</label><input type="text" id="edRole" /></div>
-          <div class="form-group"><label>Servicios</label><input type="text" id="edServices" /></div>
+        <div class="form-group">
+          <label>Datos del proyecto (nombre del campo + valor: Cliente, Año, Rol, Servicios, o los que quieras)</label>
+          <div id="edMetaList"></div>
+          <button class="btn-outline" type="button" style="align-self:flex-start;margin-top:4px;" onclick="addMetaRow()">+ Añadir dato</button>
         </div>
         <div class="form-group"><label>Resumen Principal (Summary)</label><textarea id="edSummary"></textarea></div>
         <div class="form-group"><label>Estrategia y Resultados (Approach)</label><textarea id="edApproach"></textarea></div>
         <div class="form-group">
-          <label>Imagen Principal / Portada (URL o subir archivo)</label>
+          <label>Imagen o Video Principal / Portada (URL o subir archivo)</label>
           <div class="upload-row">
             <input type="text" id="edCover" placeholder="https://..." />
-            <label class="file-upload-label">Subir foto<input type="file" accept="image/*" style="display:none" onchange="handleCoverUpload(event)" /></label>
+            <label class="file-upload-label">Subir foto<input type="file" accept="image/*,video/*" style="display:none" onchange="handleCoverUpload(event)" /></label>
           </div>
         </div>
         <div class="form-group">
-          <label>Imágenes Adicionales del Caso de Estudio</label>
+          <label>Imágenes y Videos Adicionales del Caso de Estudio</label>
           <div class="upload-row">
-            <input type="text" id="newGalleryUrlInput" placeholder="Pega URL de imagen y presiona Añadir..." />
+            <input type="text" id="newGalleryUrlInput" placeholder="Pega URL de imagen o video (.mp4)..." />
             <button class="btn-outline" type="button" onclick="addGalleryUrlFromInput()">+ Añadir URL</button>
-            <label class="file-upload-label">Subir varias<input type="file" accept="image/*" multiple style="display:none" onchange="handleGalleryFilesUpload(event)" /></label>
+            <label class="file-upload-label">Subir varios<input type="file" accept="image/*,video/*" multiple style="display:none" onchange="handleGalleryFilesUpload(event)" /></label>
           </div>
           <div class="gallery-admin-list" id="edGalleryPreview"></div>
         </div>
@@ -454,19 +451,19 @@ header{grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(14px +
         </div>
         <div class="form-group"><label>Descripción del Apartado</label><textarea id="colEdDesc" style="min-height:74px;"></textarea></div>
         <div class="form-group">
-          <label>Imagen de Portada en Pila 3D (URL o subir archivo)</label>
+          <label>Portada en Pila 3D — imagen o video (URL o subir archivo)</label>
           <div class="upload-row">
             <input type="text" id="colEdCover" placeholder="https://..." />
-            <label class="file-upload-label">Subir portada<input type="file" accept="image/*" style="display:none" onchange="handleCollectionCoverUpload(event)" /></label>
+            <label class="file-upload-label">Subir portada<input type="file" accept="image/*,video/*" style="display:none" onchange="handleCollectionCoverUpload(event)" /></label>
           </div>
         </div>
         <div class="form-group">
-          <label>Fotografías dentro de este Apartado</label>
+          <label>Fotos y Videos dentro de este Apartado</label>
           <div class="upload-row">
-            <input type="text" id="colNewPhotoUrl" placeholder="Pega URL de fotografía..." />
+            <input type="text" id="colNewPhotoUrl" placeholder="Pega URL de foto o video (.mp4)..." />
             <input type="text" id="colNewPhotoCaption" placeholder="Título o nota (opcional)" style="max-width:220px;" />
             <button class="btn-outline" type="button" onclick="addCollectionPhotoFromInput()">+ Añadir URL</button>
-            <label class="file-upload-label">Subir fotos<input type="file" accept="image/*" multiple style="display:none" onchange="handleCollectionPhotosUpload(event)" /></label>
+            <label class="file-upload-label">Subir fotos/videos<input type="file" accept="image/*,video/*" multiple style="display:none" onchange="handleCollectionPhotosUpload(event)" /></label>
           </div>
           <div class="gallery-admin-list" id="colEdPhotosPreview"></div>
         </div>
@@ -603,9 +600,24 @@ const defaultProfile = {
 let projects = [], galleryCollections = [], profileData = { ...defaultProfile };
 let editingIndex = 0, tempGallery = [], editingColIndex = 0, tempColPhotos = [];
 let activeStackIndex = 0, hoveredStackIndex = null, wheelLock = false;
-let currentCollectionIndex = 0, currentLightboxIndex = 0;
+let currentCollectionIndex = 0, currentLightboxIndex = 0, lightboxItems = [], tempMeta = [];
 
 const isTouchDevice = () => window.matchMedia('(max-width: 768px)').matches || ('ontouchstart' in window);
+const VIDEO_EXT = /\.(mp4|webm|ogg|ogv|mov|m4v)$/i;
+function isVideo(url) {
+  if (!url) return false;
+  const u = String(url);
+  if (u.startsWith('data:video')) return true;
+  return VIDEO_EXT.test(u.split('?')[0].split('#')[0]);
+}
+function mediaTag(url, alt = '', opts = {}) {
+  const src = esc(url);
+  if (isVideo(url)) {
+    if (opts.controls) return `<video src="${src}" controls autoplay playsinline preload="metadata"></video>`;
+    return `<video src="${src}" muted loop autoplay playsinline preload="metadata" aria-label="${esc(alt)}" onloadedmetadata="this.muted=true;this.play().catch(function(){})"></video>`;
+  }
+  return `<img src="${src}" alt="${esc(alt)}" loading="lazy" />`;
+}
 const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
 function showToast(msg) {
@@ -649,7 +661,6 @@ function renderPublicSite() {
   const miniGalleryGridEl = document.getElementById('miniGalleryGrid');
   const miniIndexListEl = document.getElementById('miniIndexList');
   const floatingPreview = document.getElementById('floatingPreview');
-  const floatingPreviewImg = document.getElementById('floatingPreviewImg');
   const routePill = document.getElementById('routePill');
 
   galleryEl.innerHTML = ''; indexListEl.innerHTML = ''; miniStripsEl.innerHTML = ''; miniGalleryGridEl.innerHTML = ''; miniIndexListEl.innerHTML = '';
@@ -660,7 +671,7 @@ function renderPublicSite() {
     const card = document.createElement('div');
     card.className = `accordion-card ${idx === defaultExpanded ? 'expanded' : ''}`;
     card.innerHTML = `
-      <img src="${esc(proj.cover)}" alt="${esc(proj.title)}" loading="lazy" />
+      ${mediaTag(proj.cover, proj.title)}
       <div class="card-overlay-info">
         <div><h3>${esc(proj.title)}</h3><p>${esc(proj.category)}</p></div>
         <span class="card-cta-pill">Ver caso →</span>
@@ -694,7 +705,7 @@ function renderPublicSite() {
       <span class="index-discipline">${esc(proj.discipline)}</span>
       <span class="index-year">${esc(proj.year)}</span>`;
     row.addEventListener('mouseenter', () => {
-      if (!isTouchDevice()) { floatingPreviewImg.src = proj.cover; floatingPreview.classList.add('visible'); }
+      if (!isTouchDevice()) { floatingPreview.innerHTML = mediaTag(proj.cover, ''); floatingPreview.classList.add('visible'); }
     });
     row.addEventListener('mouseleave', () => floatingPreview.classList.remove('visible'));
     row.addEventListener('mousemove', (e) => {
@@ -703,20 +714,14 @@ function renderPublicSite() {
     row.addEventListener('click', () => { floatingPreview.classList.remove('visible'); openProjectWithCurtain(idx); });
     indexListEl.appendChild(row);
 
-    if (idx < 4) {
-      const miniImg = document.createElement('img');
-      miniImg.src = proj.cover;
-      miniStripsEl.appendChild(miniImg);
-    }
+    if (idx < 4) miniStripsEl.insertAdjacentHTML('beforeend', mediaTag(proj.cover, ''));
     const miniRow = document.createElement('div');
     miniRow.innerHTML = `<span>${esc(proj.num)}</span> ${esc(proj.title)}`;
     miniIndexListEl.appendChild(miniRow);
   });
 
   galleryCollections.slice(0, 3).forEach(col => {
-    const img = document.createElement('img');
-    img.src = col.cover; img.alt = col.title;
-    miniGalleryGridEl.appendChild(img);
+    miniGalleryGridEl.insertAdjacentHTML('beforeend', mediaTag(col.cover, col.title));
   });
 
   document.getElementById('menuGalleryCount').textContent = `${String(galleryCollections.length).padStart(2, '0')} SERIES`;
@@ -742,7 +747,7 @@ function renderGalleryHub() {
     const card = document.createElement('div');
     card.className = 'stack-card';
     card.innerHTML = `
-      <img src="${esc(col.cover)}" alt="${esc(col.title)}" />
+      ${mediaTag(col.cover, col.title)}
       <div class="stack-card-caption">
         <div><span>${esc(col.tag || `COLLECTION 0${idx + 1}`)}</span><h3>${esc(col.title)}</h3></div>
         <div class="stack-card-pill">${(col.photos || []).length} FOTOS →</div>
@@ -862,15 +867,20 @@ function appendBentoPhotos(rowEl, photos, startIdx, count) {
     const caption = typeof item === 'string' ? '' : (item.caption || '');
     const card = document.createElement('div');
     card.className = 'bento-photo-item';
-    card.innerHTML = `<img src="${esc(url)}" alt="${esc(caption || 'Fotografía')}" loading="lazy" />${caption ? `<div class="bento-photo-meta">${esc(caption)}</div>` : ''}`;
+    card.innerHTML = `${mediaTag(url, caption || 'Fotografía')}${caption ? `<div class="bento-photo-meta">${esc(caption)}</div>` : ''}`;
     card.onclick = () => openLightbox(photoIdx);
     rowEl.appendChild(card);
   }
 }
 
-function openLightbox(photoIdx) {
-  const photos = galleryCollections[currentCollectionIndex].photos || [];
-  if (!photos.length) return;
+function normalizePhotos(photos, title) {
+  return (photos || []).map(i => typeof i === 'string' ? { url: i, caption: title } : { url: i.url, caption: i.caption || title });
+}
+
+function openLightbox(photoIdx, items) {
+  const col = galleryCollections[currentCollectionIndex] || {};
+  lightboxItems = items || normalizePhotos(col.photos, col.title);
+  if (!lightboxItems.length) return;
   currentLightboxIndex = photoIdx;
   updateLightboxView();
   document.getElementById('photoLightbox').classList.add('open');
@@ -878,22 +888,19 @@ function openLightbox(photoIdx) {
 }
 
 function updateLightboxView() {
-  const col = galleryCollections[currentCollectionIndex];
-  const photos = col.photos || [];
-  const item = photos[currentLightboxIndex];
-  const url = typeof item === 'string' ? item : item.url;
-  const caption = typeof item === 'string' ? col.title : (item.caption || col.title);
-  document.getElementById('lightboxImg').src = url;
-  document.getElementById('lightboxCaption').textContent = `${caption} (${currentLightboxIndex + 1} / ${photos.length})`;
+  const item = lightboxItems[currentLightboxIndex];
+  const url = item.url;
+  const caption = item.caption || '';
+  document.getElementById('lightboxMedia').innerHTML = mediaTag(url, caption, { controls: true });
+  document.getElementById('lightboxCaption').textContent = `${caption} (${currentLightboxIndex + 1} / ${lightboxItems.length})`;
 }
 
 function stepLightbox(dir) {
-  const photos = galleryCollections[currentCollectionIndex].photos || [];
-  if (!photos.length) return;
-  currentLightboxIndex = (currentLightboxIndex + dir + photos.length) % photos.length;
+  if (!lightboxItems.length) return;
+  currentLightboxIndex = (currentLightboxIndex + dir + lightboxItems.length) % lightboxItems.length;
   updateLightboxView();
 }
-function closeLightbox() { document.getElementById('photoLightbox').classList.remove('open'); document.body.style.overflow = ''; }
+function closeLightbox() { document.getElementById('photoLightbox').classList.remove('open'); document.getElementById('lightboxMedia').innerHTML = ''; document.body.style.overflow = ''; }
 function closeLightboxOnBackdrop(e) { if (e.target.id === 'photoLightbox') closeLightbox(); }
 
 /* ===== CASO DE ESTUDIO ===== */
@@ -906,20 +913,20 @@ function openProjectWithCurtain(index) {
   runCurtainTransition(() => {
     document.getElementById('caseKicker').textContent = `${proj.num} — ${proj.discipline}`;
     document.getElementById('caseTitle').textContent = proj.title;
-    document.getElementById('caseClient').textContent = proj.client;
-    document.getElementById('caseYear').textContent = proj.year;
-    document.getElementById('caseRole').textContent = proj.role;
-    document.getElementById('caseServices').textContent = proj.services;
+    document.getElementById('caseMetaTable').innerHTML = getProjectMeta(proj)
+      .filter(r => r.label || r.value)
+      .map(r => `<div class="meta-row"><span class="meta-label">${esc(r.label)}</span><span>${esc(r.value)}</span></div>`).join('');
     document.getElementById('caseSummary').textContent = proj.summary;
-    document.getElementById('caseHeroImg').src = proj.cover;
+    document.getElementById('caseHeroMedia').innerHTML = mediaTag(proj.cover, proj.title);
     document.getElementById('caseApproach').textContent = proj.approach;
 
     const grid = document.getElementById('caseGalleryGrid');
     grid.innerHTML = '';
+    const caseItems = [proj.cover, ...(proj.gallery || [])].map((u, i) => ({ url: u, caption: `${proj.title} — ${i + 1}` }));
+    document.getElementById('caseHeroMedia').onclick = () => openLightbox(0, caseItems);
     (proj.gallery || []).forEach((url, i) => {
-      const img = document.createElement('img');
-      img.src = url; img.alt = `${proj.title} ${i + 1}`; img.loading = 'lazy';
-      grid.appendChild(img);
+      grid.insertAdjacentHTML('beforeend', mediaTag(url, `${proj.title} ${i + 1}`));
+      grid.lastElementChild.onclick = () => openLightbox(i + 1, caseItems);
     });
     document.getElementById('nextProjectTitle').textContent = nextProj.title;
     document.getElementById('nextProjectBtn').onclick = () => openProjectWithCurtain(nextIdx);
@@ -1001,6 +1008,41 @@ function switchAdminTab(tab) {
   document.getElementById('adminTabProfile').style.display = tab === 'profile' ? 'block' : 'none';
 }
 
+/* ===== DATOS DEL PROYECTO (campos editables) ===== */
+function getProjectMeta(p) {
+  if (Array.isArray(p.meta) && p.meta.length) return p.meta.map(r => ({ label: r.label || '', value: r.value || '' }));
+  return [
+    { label: 'CLIENTE', value: p.client || '' },
+    { label: 'AÑO', value: p.year || '' },
+    { label: 'ROL', value: p.role || '' },
+    { label: 'SERVICIOS', value: p.services || '' }
+  ];
+}
+
+function renderMetaRows() {
+  document.getElementById('edMetaList').innerHTML = tempMeta.map((r, i) => `
+    <div class="meta-edit-row">
+      <input type="text" value="${esc(r.label)}" placeholder="Campo (ej. Cliente)" oninput="tempMeta[${i}].label=this.value" />
+      <input type="text" value="${esc(r.value)}" placeholder="Valor" oninput="tempMeta[${i}].value=this.value" />
+      <button type="button" onclick="removeMetaRow(${i})" title="Quitar">✕</button>
+    </div>`).join('');
+}
+function addMetaRow() { tempMeta.push({ label: '', value: '' }); renderMetaRows(); }
+function removeMetaRow(i) { tempMeta.splice(i, 1); renderMetaRows(); }
+
+function legacyFromMeta(existing) {
+  const find = (names) => {
+    const r = tempMeta.find(m => names.includes(m.label.trim().toLowerCase()));
+    return r ? r.value.trim() : null;
+  };
+  return {
+    client: find(['cliente', 'client']) ?? existing.client ?? '',
+    year: find(['año', 'ano', 'year']) ?? existing.year ?? '',
+    role: find(['rol', 'role']) ?? existing.role ?? '',
+    services: find(['servicios', 'services']) ?? existing.services ?? ''
+  };
+}
+
 /* ===== ADMIN: TRABAJOS ===== */
 function renderAdminProjectList() {
   const listEl = document.getElementById('adminProjectList');
@@ -1008,7 +1050,7 @@ function renderAdminProjectList() {
   projects.forEach((p, idx) => {
     const item = document.createElement('div');
     item.className = `admin-proj-item ${idx === editingIndex ? 'selected' : ''}`;
-    item.innerHTML = `<img src="${esc(p.cover)}" alt="${esc(p.title)}" />
+    item.innerHTML = `${mediaTag(p.cover, p.title)}
       <div><div style="font-size:10px;color:var(--text-muted);">${esc(p.num)} · ${esc(p.year)}</div>
       <div style="font-size:14px;font-weight:500;">${esc(p.title)}</div></div>`;
     item.onclick = () => selectAdminProject(idx);
@@ -1022,7 +1064,7 @@ function selectAdminProject(idx) {
   document.getElementById('editorHeading').textContent = `Editando: ${p.title}`;
   const set = (id, v) => { document.getElementById(id).value = v ?? ''; };
   set('edNum', p.num); set('edTitle', p.title); set('edCategory', p.category); set('edDiscipline', p.discipline);
-  set('edClient', p.client); set('edYear', p.year); set('edRole', p.role); set('edServices', p.services);
+  tempMeta = getProjectMeta(p); renderMetaRows();
   set('edSummary', p.summary); set('edApproach', p.approach); set('edCover', p.cover);
   tempGallery = [...(p.gallery || [])];
   renderAdminGalleryThumbs();
@@ -1031,7 +1073,7 @@ function selectAdminProject(idx) {
 
 function renderAdminGalleryThumbs() {
   document.getElementById('edGalleryPreview').innerHTML = tempGallery.map((url, i) => `
-    <div class="gallery-admin-thumb"><img src="${esc(url)}" alt="Galería ${i}" />
+    <div class="gallery-admin-thumb">${mediaTag(url, 'Galería ' + i)}
     <button type="button" onclick="removeGalleryImage(${i})" title="Quitar imagen">✕</button></div>`).join('');
 }
 
@@ -1053,6 +1095,7 @@ async function uploadFileToStorage(file) {
       reader.readAsDataURL(file);
     });
   }
+  if (file.size > 50 * 1024 * 1024) { showToast('Archivo mayor a 50 MB: comprímelo antes de subirlo'); return null; }
   const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
   const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${ext}`;
   const { error } = await db.storage.from('portfolio-media').upload(fileName, file, { contentType: file.type });
@@ -1089,13 +1132,19 @@ async function saveCurrentProject() {
     ...projects[editingIndex],
     sort_order: editingIndex + 1,
     num: v('edNum'), title: v('edTitle'), category: v('edCategory'), discipline: v('edDiscipline'),
-    client: v('edClient'), year: v('edYear'), role: v('edRole'), services: v('edServices'),
+    meta: tempMeta.filter(r => r.label.trim() || r.value.trim()).map(r => ({ label: r.label.trim(), value: r.value.trim() })),
+    ...legacyFromMeta(projects[editingIndex]),
     summary: v('edSummary'), approach: v('edApproach'), cover: v('edCover'), gallery: tempGallery
   };
   if (db) {
-    const { data, error } = await db.from('portfolio_projects').upsert(updated).select().single();
+    let { data, error } = await db.from('portfolio_projects').upsert(updated).select().single();
+    if (error && /meta/i.test(error.message)) {
+      const { meta, ...withoutMeta } = updated;
+      ({ data, error } = await db.from('portfolio_projects').upsert(withoutMeta).select().single());
+      if (!error) showToast('Guardado SIN campos personalizados: falta ejecutar el SQL de la columna meta');
+    }
     if (error) { console.error(error); showToast('Error: ' + error.message); return; }
-    projects[editingIndex] = data;
+    projects[editingIndex] = { ...updated, ...data };
   } else {
     projects[editingIndex] = updated;
     localStorage.setItem('mp_portfolio_projects', JSON.stringify(projects));
@@ -1141,7 +1190,7 @@ function renderAdminCollectionList() {
   galleryCollections.forEach((col, idx) => {
     const item = document.createElement('div');
     item.className = `admin-proj-item ${idx === editingColIndex ? 'selected' : ''}`;
-    item.innerHTML = `<img src="${esc(col.cover)}" alt="${esc(col.title)}" />
+    item.innerHTML = `${mediaTag(col.cover, col.title)}
       <div><div style="font-size:10px;color:var(--text-muted);">${esc(col.tag || `0${idx + 1}`)} · ${(col.photos || []).length} fotos</div>
       <div style="font-size:14px;font-weight:500;">${esc(col.title)}</div></div>`;
     item.onclick = () => selectAdminCollection(idx);
@@ -1164,7 +1213,7 @@ function selectAdminCollection(idx) {
 
 function renderAdminColPhotos() {
   document.getElementById('colEdPhotosPreview').innerHTML = tempColPhotos.map((item, i) => `
-    <div class="gallery-admin-thumb"><img src="${esc(item.url)}" alt="Foto ${i}" />
+    <div class="gallery-admin-thumb">${mediaTag(item.url, 'Foto ' + i)}
       <button type="button" onclick="removeCollectionPhoto(${i})" title="Quitar foto">✕</button>
       <input type="text" class="gallery-admin-caption-input" placeholder="Nota opcional..." value="${esc(item.caption || '')}" onchange="updateCollectionPhotoCaption(${i}, this.value)" />
     </div>`).join('');
