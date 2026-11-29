@@ -1902,9 +1902,9 @@
     /* =========================================================
        CONFIGURACIÓN DE SUPABASE Y CLAVE DE ADMINISTRADOR
        ========================================================= */
-    const SUPABASE_URL = "TU_SUPABASE_URL_AQUI";
-    const SUPABASE_ANON_KEY = "TU_SUPABASE_ANON_KEY_AQUI";
-    const ADMIN_PASSWORD = "ChangeMe2026!";
+const SUPABASE_URL = "https://iaytpoqktmwinicvimkw.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_vScJGlOnX49GvXZ0bREGCA_hz1UCv6d";
+const ADMIN_PASSWORD = "Divino65";
 
     const isSupabaseConfigured = SUPABASE_URL.startsWith("http") && SUPABASE_ANON_KEY.length > 20;
     const db = isSupabaseConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
