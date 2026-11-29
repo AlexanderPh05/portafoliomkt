@@ -249,17 +249,18 @@
 
     .accordion-card {
       position: relative;
-      flex: 1;
+      flex: 0.92;
       height: 100%;
       overflow: hidden;
       cursor: pointer;
       border-radius: var(--radius-card);
-      transition: flex 0.75s var(--ease-editorial);
+      transition: flex 0.82s cubic-bezier(0.25, 1, 0.5, 1), transform 0.5s var(--ease-editorial);
       background-color: var(--bg-secondary);
+      will-change: flex;
     }
 
     .accordion-card.expanded {
-      flex: 3.6;
+      flex: 3.85;
     }
 
     .accordion-card img {
@@ -267,13 +268,15 @@
       height: 100%;
       object-fit: cover;
       border-radius: inherit;
-      filter: grayscale(15%) contrast(1.03);
-      transition: transform 0.9s var(--ease-editorial), filter 0.5s ease;
+      filter: grayscale(10%) contrast(1.03);
+      transform: scale(1.06);
+      transition: transform 0.95s cubic-bezier(0.25, 1, 0.5, 1), filter 0.6s ease;
+      will-change: transform;
     }
 
     .accordion-card:hover img,
     .accordion-card.expanded img {
-      transform: scale(1.03);
+      transform: scale(1);
       filter: grayscale(0%);
     }
 
@@ -281,9 +284,9 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0) 45%);
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0.08) 42%, transparent 100%);
       opacity: 0;
-      transition: opacity 0.4s ease;
+      transition: opacity 0.45s ease;
       pointer-events: none;
     }
 
@@ -299,8 +302,8 @@
       z-index: 2;
       color: #FFFFFF;
       opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.4s ease 0.12s, transform 0.4s var(--ease-editorial) 0.12s;
+      transform: translateY(14px);
+      transition: opacity 0.42s ease 0.16s, transform 0.6s cubic-bezier(0.25, 1, 0.5, 1) 0.16s;
       pointer-events: none;
       display: flex;
       align-items: flex-end;
@@ -314,15 +317,41 @@
     }
 
     .card-overlay-info h3 {
-      font-size: 20px;
+      font-size: clamp(19px, 1.8vw, 24px);
       font-weight: 400;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
     }
 
     .card-overlay-info p {
       font-size: 12px;
-      opacity: 0.85;
-      margin-top: 2px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: 4px;
+      letter-spacing: -0.01em;
+    }
+
+    .route-pill {
+      position: fixed;
+      left: 16px;
+      bottom: 14px;
+      z-index: 120;
+      background: #1C1B1A;
+      color: #EAE7E1;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11px;
+      letter-spacing: -0.01em;
+      padding: 5px 10px;
+      border-radius: 6px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.25s ease, transform 0.3s var(--ease-editorial);
+      pointer-events: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .route-pill.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .card-cta-pill {
@@ -336,6 +365,357 @@
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       white-space: nowrap;
+    }
+
+    /* =========================================
+       4B. VISTA GALLERY: SELECTOR 3D DE APARTADOS
+       ========================================= */
+    #view-gallery-hub {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100dvh;
+      padding-top: 96px;
+      padding-bottom: 36px;
+      overflow: hidden;
+      position: relative;
+      user-select: none;
+    }
+
+    #view-gallery-hub.active {
+      display: flex;
+    }
+
+    .gallery-hub-header {
+      text-align: center;
+      margin-bottom: 24px;
+      z-index: 10;
+    }
+
+    .gallery-hub-kicker {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      transition: opacity 0.3s ease;
+    }
+
+    .gallery-hub-title {
+      font-size: clamp(32px, 4.8vw, 54px);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      transition: transform 0.45s var(--ease-editorial), opacity 0.35s ease;
+    }
+
+    .gallery-hub-hint {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 22px;
+    }
+
+    .card-stack-stage {
+      position: relative;
+      width: min(440px, 84vw);
+      height: min(460px, 56vh);
+      perspective: 1400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stack-card {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background-color: var(--bg-secondary);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+      transform-origin: center bottom;
+      transition:
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.55s ease,
+        filter 0.55s ease,
+        box-shadow 0.45s ease;
+      will-change: transform, opacity;
+    }
+
+    .stack-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.8s var(--ease-editorial);
+    }
+
+    .stack-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.05) 48%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .stack-card-caption {
+      position: absolute;
+      bottom: 20px;
+      left: 22px;
+      right: 22px;
+      z-index: 2;
+      color: #FFFFFF;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .stack-card-caption span {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+
+    .stack-card-caption h3 {
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-top: 2px;
+    }
+
+    .stack-card-pill {
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      white-space: nowrap;
+    }
+
+    .stack-card:hover img {
+      transform: scale(1.03);
+    }
+
+    .stack-dots {
+      position: fixed;
+      right: 28px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 30;
+    }
+
+    .stack-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--text-muted);
+      opacity: 0.45;
+      transition: all 0.35s var(--ease-editorial);
+    }
+
+    .stack-dot.active {
+      height: 22px;
+      background: var(--text-primary);
+      opacity: 1;
+    }
+
+    /* =========================================
+       4C. VISTA COLLECTION DETAIL (BENTO GALLERY)
+       ========================================= */
+    .collection-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .back-collections-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      transition: all 0.25s ease;
+    }
+
+    .back-collections-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--text-primary);
+    }
+
+    .collection-pill-tag {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .collection-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      margin-bottom: 44px;
+      flex-wrap: wrap;
+    }
+
+    .collection-main-title {
+      font-size: clamp(44px, 7.5vw, 96px);
+      font-weight: 400;
+      letter-spacing: -0.04em;
+      line-height: 0.96;
+    }
+
+    .collection-desc {
+      max-width: 340px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .photo-bento-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .bento-row-2-asym {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 18px;
+    }
+
+    .bento-row-2-asym-rev {
+      display: grid;
+      grid-template-columns: 1fr 1.55fr;
+      gap: 18px;
+    }
+
+    .bento-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .bento-photo-item {
+      position: relative;
+      height: 410px;
+      border-radius: 16px;
+      overflow: hidden;
+      background-color: var(--bg-secondary);
+      cursor: zoom-in;
+    }
+
+    .bento-photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.75s var(--ease-editorial);
+    }
+
+    .bento-photo-item:hover img {
+      transform: scale(1.035);
+    }
+
+    .bento-photo-meta {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(20, 20, 19, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      font-size: 11px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.3s ease, transform 0.3s var(--ease-editorial);
+      pointer-events: none;
+    }
+
+    .bento-photo-item:hover .bento-photo-meta {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* LIGHTBOX DE FOTOGRAFÍA */
+    .photo-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 12, 11, 0.94);
+      z-index: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease-editorial);
+    }
+
+    .photo-lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .photo-lightbox img {
+      max-width: 90vw;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(90vw, 900px);
+      margin-top: 18px;
+      color: #EAE7E1;
+      font-size: 12px;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    .lightbox-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(234, 231, 225, 0.25);
+      color: #EAE7E1;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
     /* VISTA CASO DE ESTUDIO */
@@ -599,7 +979,7 @@
       line-height: 1.85;
     }
 
-    /* OVERLAY DE MENÚ */
+    /* OVERLAY DE MENÚ (4 TARJETAS: WORK, GALLERY, INDEX, PROFILE) */
     .menu-overlay {
       position: fixed;
       inset: 0;
@@ -609,7 +989,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 40px;
+      padding: 36px;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.45s var(--ease-editorial);
@@ -624,17 +1004,17 @@
 
     .menu-cards-container {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
       width: 100%;
-      max-width: 1280px;
+      max-width: 1360px;
     }
 
     .menu-card {
       background-color: var(--bg-primary);
       color: var(--text-primary);
-      aspect-ratio: 4 / 4.4;
-      padding: 24px;
+      aspect-ratio: 4 / 4.6;
+      padding: 22px;
       border-radius: var(--radius-card);
       display: flex;
       flex-direction: column;
@@ -664,15 +1044,15 @@
     }
 
     .menu-card-title {
-      font-size: 36px;
+      font-size: 32px;
       font-weight: 400;
       letter-spacing: -0.03em;
-      margin-top: 12px;
+      margin-top: 10px;
       text-transform: lowercase;
     }
 
     .menu-card-preview {
-      margin-top: 20px;
+      margin-top: 18px;
       flex: 1;
       overflow: hidden;
     }
@@ -690,16 +1070,34 @@
       border-radius: 8px;
     }
 
+    .mini-gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      height: 100%;
+    }
+
+    .mini-gallery-grid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 7px;
+    }
+
+    .mini-gallery-grid img:first-child {
+      grid-column: span 2;
+    }
+
     .mini-index-list {
       border-top: 1px solid var(--border-color);
-      font-size: 16px;
-      line-height: 1.9;
+      font-size: 15px;
+      line-height: 1.85;
     }
 
     .mini-index-list div {
       border-bottom: 1px solid var(--border-color);
       display: flex;
-      gap: 16px;
+      gap: 14px;
     }
 
     .mini-index-list span {
@@ -708,8 +1106,8 @@
     }
 
     .mini-profile-thumb {
-      width: 90px;
-      height: 115px;
+      width: 86px;
+      height: 110px;
       object-fit: cover;
       border-radius: 8px;
       margin-top: auto;
@@ -760,6 +1158,7 @@
     .admin-tabs {
       display: flex;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .admin-tab-btn {
@@ -914,7 +1313,7 @@
 
     .gallery-admin-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
       gap: 12px;
       margin-top: 12px;
     }
@@ -925,6 +1324,7 @@
       overflow: hidden;
       aspect-ratio: 4/3;
       border: 1px solid var(--border-color);
+      background: var(--bg-primary);
     }
 
     .gallery-admin-thumb img {
@@ -943,6 +1343,20 @@
       height: 24px;
       border-radius: 50%;
       font-size: 11px;
+    }
+
+    .gallery-admin-caption-input {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      border: none;
+      background: rgba(15, 15, 14, 0.78);
+      color: #fff;
+      font-size: 10px;
+      padding: 5px 8px;
+      outline: none;
     }
 
     .toast-status {
@@ -1002,6 +1416,29 @@
       .card-overlay-info { bottom: 14px; left: 14px; right: 14px; }
       .card-cta-pill { display: inline-block; }
 
+      .card-stack-stage {
+        width: 84vw;
+        height: 50vh;
+      }
+
+      .stack-dots {
+        right: 12px;
+      }
+
+      .collection-desc {
+        text-align: left;
+      }
+
+      .bento-row-2-asym,
+      .bento-row-2-asym-rev,
+      .bento-row-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .bento-photo-item {
+        height: 290px;
+      }
+
       .case-meta-grid, .case-bento-grid, .profile-bottom-grid, .admin-grid, .form-grid-2 {
         grid-template-columns: 1fr;
       }
@@ -1042,7 +1479,7 @@
       }
 
       .menu-cards-container::-webkit-scrollbar { display: none; }
-      .menu-card { flex: 0 0 82vw; max-width: 340px; scroll-snap-align: center; padding: 20px; }
+      .menu-card { flex: 0 0 80vw; max-width: 320px; scroll-snap-align: center; padding: 20px; }
     }
   </style>
 </head>
@@ -1050,6 +1487,7 @@
 
   <div class="page-curtain" id="pageCurtain"></div>
   <div class="toast-status" id="toastStatus">Guardado correctamente</div>
+  <div class="route-pill" id="routePill">/cases</div>
 
   <!-- Navegación Superior -->
   <header>
@@ -1059,8 +1497,9 @@
         <span class="swap-layer layer-secondary">DIGITAL<br>MARKETER</span>
       </button>
     </div>
-    <div class="nav-col center-mobile">
+    <div class="nav-col center-mobile" style="flex-direction: row; gap: 18px; align-items: center;">
       <button class="nav-link" onclick="toggleMenu()">MENU</button>
+      <button class="nav-link" onclick="navigateWithCurtain('gallery-hub')">GALERIA</button>
     </div>
     <div class="nav-col desktop-only" ondblclick="openAdminPanel()" title="Doble clic para Admin">
       <span style="color:var(--text-muted)">LOCAL TIME</span>
@@ -1076,6 +1515,49 @@
   <main id="view-work" class="view-section active">
     <div class="accordion-gallery" id="accordionGallery"></div>
   </main>
+
+  <!-- VISTA 1B: GALLERY HUB (SELECTOR 3D DE APARTADOS) -->
+  <section id="view-gallery-hub" class="view-section">
+    <div class="gallery-hub-header">
+      <div class="gallery-hub-kicker" id="hubCollectionKicker">COLLECTION 01</div>
+      <h1 class="gallery-hub-title" id="hubCollectionTitle">Momentos</h1>
+    </div>
+
+    <div class="card-stack-stage" id="cardStackStage"></div>
+    <div class="stack-dots" id="stackDots"></div>
+
+    <div class="gallery-hub-hint">CLIC PARA ABRIR · SCROLL O DESLIZA PARA CAMBIAR</div>
+  </section>
+
+  <!-- VISTA 1C: COLLECTION DETAIL (BENTO PHOTO GALLERY) -->
+  <section id="view-collection-detail" class="view-section">
+    <div class="collection-top-bar">
+      <button class="back-collections-btn" onclick="navigateWithCurtain('gallery-hub')">← APARTADOS</button>
+      <span style="font-size:10px; letter-spacing:0.08em; color:var(--text-muted); text-transform:uppercase;" id="colPhotoCount">0 PHOTOS</span>
+    </div>
+
+    <span class="collection-pill-tag" id="colPillTag">PHOTOGRAPHY SERIES</span>
+
+    <div class="collection-header-row">
+      <h1 class="collection-main-title" id="colMainTitle">Momentos</h1>
+      <p class="collection-desc" id="colDescription">Fotografías capturadas en distintos recorridos, luz natural y arquitectura cotidiana.</p>
+    </div>
+
+    <div class="photo-bento-rows" id="photoBentoRows"></div>
+  </section>
+
+  <!-- LIGHTBOX DE FOTOGRAFÍA -->
+  <div class="photo-lightbox" id="photoLightbox" onclick="closeLightboxOnBackdrop(event)">
+    <img id="lightboxImg" src="" alt="Vista ampliada" />
+    <div class="lightbox-bar">
+      <span id="lightboxCaption">—</span>
+      <div class="lightbox-controls">
+        <button class="lightbox-btn" onclick="stepLightbox(-1)">← Anterior</button>
+        <button class="lightbox-btn" onclick="stepLightbox(1)">Siguiente →</button>
+        <button class="lightbox-btn" onclick="closeLightbox()">Cerrar ✕</button>
+      </div>
+    </div>
+  </div>
 
   <!-- VISTA 2: CASO DE ESTUDIO -->
   <section id="view-case" class="view-section">
@@ -1140,7 +1622,7 @@
   <section id="view-admin" class="view-section">
     <div id="adminLoginView" class="admin-login-box">
       <h2>Panel Administrador</h2>
-      <p>Ingresa tu clave de acceso para editar proyectos, textos e imágenes.</p>
+      <p>Ingresa tu clave de acceso para editar proyectos, galería y textos.</p>
       <div class="form-group">
         <label>Contraseña</label>
         <input type="password" id="adminPassInput" placeholder="••••••••" onkeydown="if(event.key==='Enter') loginAdmin()" />
@@ -1160,6 +1642,7 @@
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <div class="admin-tabs">
             <button class="admin-tab-btn active" id="tabProjectsBtn" onclick="switchAdminTab('projects')">Proyectos</button>
+            <button class="admin-tab-btn" id="tabGalleryBtn" onclick="switchAdminTab('gallery')">Galería</button>
             <button class="admin-tab-btn" id="tabProfileBtn" onclick="switchAdminTab('profile')">Perfil & Bio</button>
           </div>
           <button class="btn-outline" onclick="exitAdmin()">Ver Portafolio ↗</button>
@@ -1245,7 +1728,7 @@
           </div>
 
           <div class="form-group">
-            <label>Imágenes Adicionales del Caso de Estudio (Agrega las que quieras)</label>
+            <label>Imágenes Adicionales del Caso de Estudio</label>
             <div class="upload-row">
               <input type="text" id="newGalleryUrlInput" placeholder="Pega URL de imagen y presiona Añadir..." />
               <button class="btn-outline" type="button" onclick="addGalleryUrlFromInput()">+ Añadir URL</button>
@@ -1263,7 +1746,67 @@
         </div>
       </div>
 
-      <!-- TAB 2: GESTOR DE PROFILE -->
+      <!-- TAB 2: GESTOR DE GALERÍA (MOMENTOS, PRODUCTOS, DISEÑO + NUEVOS APARTADOS) -->
+      <div id="adminTabGallery" class="admin-grid" style="display:none;">
+        <div>
+          <button class="btn-primary" style="width:100%; margin-bottom:14px;" onclick="createNewCollection()">+ Nuevo Apartado</button>
+          <div class="admin-project-list" id="adminCollectionList"></div>
+        </div>
+
+        <div class="admin-editor-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <h3 style="font-size:18px; font-weight:400;" id="colEditorHeading">Editar Apartado</h3>
+            <button class="btn-danger" onclick="deleteCurrentCollection()">Eliminar Apartado</button>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Nombre del Apartado (ej. Momentos)</label>
+              <input type="text" id="colEdTitle" />
+            </div>
+            <div class="form-group">
+              <label>Etiqueta Superior (ej. COLLECTION 01)</label>
+              <input type="text" id="colEdTag" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Descripción del Apartado</label>
+            <textarea id="colEdDesc" style="min-height:74px;"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Imagen de Portada en Pila 3D (URL o subir archivo)</label>
+            <div class="upload-row">
+              <input type="text" id="colEdCover" placeholder="https://..." />
+              <label class="file-upload-label">
+                Subir portada
+                <input type="file" accept="image/*" style="display:none" onchange="handleCollectionCoverUpload(event)" />
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Fotografías dentro de este Apartado</label>
+            <div class="upload-row">
+              <input type="text" id="colNewPhotoUrl" placeholder="Pega URL de fotografía..." />
+              <input type="text" id="colNewPhotoCaption" placeholder="Título o nota (opcional)" style="max-width:220px;" />
+              <button class="btn-outline" type="button" onclick="addCollectionPhotoFromInput()">+ Añadir URL</button>
+              <label class="file-upload-label">
+                Subir fotos
+                <input type="file" accept="image/*" multiple style="display:none" onchange="handleCollectionPhotosUpload(event)" />
+              </label>
+            </div>
+            <div class="gallery-admin-list" id="colEdPhotosPreview"></div>
+          </div>
+
+          <div style="display:flex; gap:12px; margin-top:24px;">
+            <button class="btn-primary" onclick="saveCurrentCollection()">Guardar Apartado</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: GESTOR DE PROFILE -->
       <div id="adminTabProfile" class="admin-editor-card" style="display:none;">
         <h3 style="font-size:18px; font-weight:400; margin-bottom:20px;">Editar Sección Profile</h3>
 
@@ -1322,6 +1865,16 @@
         </div>
         <div class="menu-card-preview">
           <div class="mini-strips" id="miniStrips"></div>
+        </div>
+      </div>
+
+      <div class="menu-card" onclick="selectFromMenu('gallery-hub')">
+        <div>
+          <div class="menu-card-top"><span>MANUEL PACHECO</span><span id="menuGalleryCount">03 SERIES</span></div>
+          <div class="menu-card-title">gallery</div>
+        </div>
+        <div class="menu-card-preview">
+          <div class="mini-gallery-grid" id="miniGalleryGrid"></div>
         </div>
       </div>
 
@@ -1435,6 +1988,54 @@
       }
     ];
 
+    const defaultGalleryCollections = [
+      {
+        id: "momentos",
+        sort_order: 1,
+        tag: "COLLECTION 01",
+        title: "Momentos",
+        description: "Escenas espontáneas, luz natural, recorridos urbanos y arquitectura cotidiana capturada en 35mm y digital.",
+        cover: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=80",
+        photos: [
+          { url: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=80", caption: "Luz de tarde — 01" },
+          { url: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80", caption: "Horizonte abierto — 02" },
+          { url: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1000&q=80", caption: "Ruta norte — 03" },
+          { url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80", caption: "Costa yucateca — 04" },
+          { url: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=80", caption: "Nocturna — 05" }
+        ]
+      },
+      {
+        id: "productos",
+        sort_order: 2,
+        tag: "COLLECTION 02",
+        title: "Productos",
+        description: "Fotografía comercial, control de reflejos, texturas materiales y dirección de arte enfocada en conversión.",
+        cover: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=80",
+        photos: [
+          { url: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=80", caption: "Cronógrafo minimal — 01" },
+          { url: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80", caption: "Acústica mate — 02" },
+          { url: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=1000&q=80", caption: "Óptica analógica — 03" },
+          { url: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=80", caption: "Contraste estudio — 04" },
+          { url: "https://images.unsplash.com/photo-1585386959984-a4155224a1ad?auto=format&fit=crop&w=1000&q=80", caption: "Esencia & vidrio — 05" }
+        ]
+      },
+      {
+        id: "diseno",
+        sort_order: 3,
+        tag: "COLLECTION 03",
+        title: "Diseño",
+        description: "Exploraciones visuales, sistemas editoriales, dirección gráfica y piezas de alto contraste.",
+        cover: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
+        photos: [
+          { url: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80", caption: "Forma & volumen — 01" },
+          { url: "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1000&q=80", caption: "Geometría limpia — 02" },
+          { url: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=1000&q=80", caption: "Composición editorial — 03" },
+          { url: "https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?auto=format&fit=crop&w=1000&q=80", caption: "Textura monocromo — 04" },
+          { url: "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1000&q=80", caption: "Retícula suiza — 05" }
+        ]
+      }
+    ];
+
     const defaultProfile = {
       statement: "Especialista en Marketing Digital, Paid Media y Estrategia de Marca con base en Mérida, Yucatán. Combino dirección creativa minimalista, embudos de conversión en Meta Ads y automatización web para escalar marcas y desarrollos inmobiliarios con precisión medible.",
       portrait: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
@@ -1449,9 +2050,21 @@
     };
 
     let projects = [];
+    let galleryCollections = [];
     let profileData = { ...defaultProfile };
+
     let editingIndex = 0;
     let tempGallery = [];
+
+    let editingColIndex = 0;
+    let tempColPhotos = [];
+
+    let activeStackIndex = 0;
+    let hoveredStackIndex = null;
+    let wheelLock = false;
+
+    let currentCollectionIndex = 0;
+    let currentLightboxIndex = 0;
 
     const isTouchDevice = () => window.matchMedia('(max-width: 768px)').matches || ('ontouchstart' in window);
 
@@ -1465,18 +2078,23 @@
     async function loadData() {
       if (db) {
         const { data: projRows } = await db.from('portfolio_projects').select('*').order('sort_order', { ascending: true });
-        if (projRows && projRows.length > 0) {
-          projects = projRows;
-        }
+        if (projRows && projRows.length > 0) projects = projRows;
+
+        const { data: colRows } = await db.from('portfolio_gallery_collections').select('*').order('sort_order', { ascending: true });
+        if (colRows && colRows.length > 0) galleryCollections = colRows;
+
         const { data: profRow } = await db.from('portfolio_profile').select('*').eq('id', 1).single();
-        if (profRow) {
-          profileData = profRow;
-        }
+        if (profRow) profileData = profRow;
       }
 
       if (projects.length === 0) {
         const savedProj = localStorage.getItem('mp_portfolio_projects');
         projects = savedProj ? JSON.parse(savedProj) : structuredClone(defaultProjects);
+      }
+
+      if (galleryCollections.length === 0) {
+        const savedCols = localStorage.getItem('mp_portfolio_gallery_collections');
+        galleryCollections = savedCols ? JSON.parse(savedCols) : structuredClone(defaultGalleryCollections);
       }
 
       const savedProf = localStorage.getItem('mp_portfolio_profile');
@@ -1485,6 +2103,7 @@
       }
 
       renderPublicSite();
+      renderGalleryHub();
       if (window.location.hash === '#admin') {
         openAdminPanel(true);
       }
@@ -1494,6 +2113,7 @@
       const galleryEl = document.getElementById('accordionGallery');
       const indexListEl = document.getElementById('indexList');
       const miniStripsEl = document.getElementById('miniStrips');
+      const miniGalleryGridEl = document.getElementById('miniGalleryGrid');
       const miniIndexListEl = document.getElementById('miniIndexList');
       const floatingPreview = document.getElementById('floatingPreview');
       const floatingPreviewImg = document.getElementById('floatingPreviewImg');
@@ -1501,6 +2121,7 @@
       galleryEl.innerHTML = '';
       indexListEl.innerHTML = '';
       miniStripsEl.innerHTML = '';
+      miniGalleryGridEl.innerHTML = '';
       miniIndexListEl.innerHTML = '';
 
       const defaultExpanded = Math.min(3, Math.max(0, projects.length - 1));
@@ -1519,10 +2140,23 @@
           </div>
         `;
 
+        const slug = (proj.id || proj.title || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+        const routePill = document.getElementById('routePill');
+
         card.addEventListener('mouseenter', () => {
           if (!isTouchDevice()) {
             document.querySelectorAll('.accordion-card').forEach(c => c.classList.remove('expanded'));
             card.classList.add('expanded');
+            if (routePill) {
+              routePill.textContent = `/cases/${slug}`;
+              routePill.classList.add('visible');
+            }
+          }
+        });
+
+        card.addEventListener('mouseleave', () => {
+          if (!isTouchDevice() && routePill) {
+            routePill.classList.remove('visible');
           }
         });
 
@@ -1575,6 +2209,14 @@
         miniIndexListEl.appendChild(miniRow);
       });
 
+      galleryCollections.slice(0, 3).forEach(col => {
+        const img = document.createElement('img');
+        img.src = col.cover;
+        img.alt = col.title;
+        miniGalleryGridEl.appendChild(img);
+      });
+
+      document.getElementById('menuGalleryCount').textContent = `${String(galleryCollections.length).padStart(2, '0')} SERIES`;
       document.getElementById('menuCasesCount').textContent = `${String(projects.length).padStart(2, '0')} CASES`;
 
       document.getElementById('profileStatementView').textContent = profileData.statement;
@@ -1596,7 +2238,254 @@
       `).join('');
     }
 
+    /* =========================================================
+       GALLERY HUB: PILA DE TARJETAS 3D INTERACTIVA
+       ========================================================= */
+    function renderGalleryHub() {
+      const stage = document.getElementById('cardStackStage');
+      const dotsEl = document.getElementById('stackDots');
+      if (!stage || galleryCollections.length === 0) return;
+
+      if (activeStackIndex >= galleryCollections.length) activeStackIndex = 0;
+
+      stage.innerHTML = '';
+      dotsEl.innerHTML = '';
+
+      galleryCollections.forEach((col, idx) => {
+        const card = document.createElement('div');
+        card.className = 'stack-card';
+        card.dataset.index = idx;
+        card.innerHTML = `
+          <img src="${col.cover}" alt="${col.title}" />
+          <div class="stack-card-caption">
+            <div>
+              <span>${col.tag || `COLLECTION 0${idx + 1}`}</span>
+              <h3>${col.title}</h3>
+            </div>
+            <div class="stack-card-pill">${(col.photos || []).length} FOTOS →</div>
+          </div>
+        `;
+
+        card.addEventListener('mouseenter', () => {
+          if (!isTouchDevice()) {
+            hoveredStackIndex = idx;
+            updateStackTransforms();
+          }
+        });
+
+        card.addEventListener('mouseleave', () => {
+          if (!isTouchDevice()) {
+            hoveredStackIndex = null;
+            updateStackTransforms();
+          }
+        });
+
+        card.addEventListener('click', () => {
+          if (idx === activeStackIndex) {
+            openCollectionDetail(idx);
+          } else {
+            activeStackIndex = idx;
+            hoveredStackIndex = null;
+            updateStackTransforms();
+          }
+        });
+
+        stage.appendChild(card);
+
+        const dot = document.createElement('button');
+        dot.className = `stack-dot ${idx === activeStackIndex ? 'active' : ''}`;
+        dot.title = col.title;
+        dot.onclick = () => {
+          activeStackIndex = idx;
+          updateStackTransforms();
+        };
+        dotsEl.appendChild(dot);
+      });
+
+      updateStackTransforms();
+    }
+
+    function updateStackTransforms() {
+      const cards = document.querySelectorAll('#cardStackStage .stack-card');
+      const dots = document.querySelectorAll('#stackDots .stack-dot');
+      const total = galleryCollections.length;
+      if (!total) return;
+
+      const focusIdx = hoveredStackIndex !== null ? hoveredStackIndex : activeStackIndex;
+      const focusedCol = galleryCollections[focusIdx];
+      document.getElementById('hubCollectionKicker').textContent = focusedCol.tag || `COLLECTION 0${focusIdx + 1}`;
+      document.getElementById('hubCollectionTitle').textContent = focusedCol.title;
+
+      cards.forEach((card, idx) => {
+        const offset = (idx - activeStackIndex + total) % total;
+        const isHovered = hoveredStackIndex === idx && offset > 0;
+
+        if (offset === 0) {
+          card.style.zIndex = total + 5;
+          card.style.opacity = '1';
+          card.style.filter = 'brightness(1)';
+          card.style.transform = hoveredStackIndex !== null && hoveredStackIndex !== idx
+            ? 'translate3d(0, 14px, 0) scale(0.985)'
+            : 'translate3d(0, 0, 0) scale(1)';
+        } else {
+          const depth = Math.min(offset, 4);
+          const translateY = isHovered ? -(depth * 26 + 34) : -(depth * 22);
+          const scale = isHovered ? 1 - depth * 0.045 : 1 - depth * 0.06;
+          const rotateZ = (offset % 2 === 0 ? 1 : -1) * depth * 1.4;
+
+          card.style.zIndex = total - offset;
+          card.style.opacity = offset > 3 ? '0' : String(1 - depth * 0.14);
+          card.style.filter = isHovered ? 'brightness(0.96)' : `brightness(${1 - depth * 0.1})`;
+          card.style.transform = `translate3d(0, ${translateY}px, ${-depth * 60}px) scale(${scale}) rotateZ(${rotateZ}deg)`;
+        }
+      });
+
+      dots.forEach((d, idx) => d.classList.toggle('active', idx === activeStackIndex));
+    }
+
+    function stepStack(dir) {
+      const total = galleryCollections.length;
+      if (total <= 1) return;
+      activeStackIndex = (activeStackIndex + dir + total) % total;
+      hoveredStackIndex = null;
+      updateStackTransforms();
+    }
+
+    const galleryHubEl = document.getElementById('view-gallery-hub');
+    galleryHubEl.addEventListener('wheel', (e) => {
+      if (!galleryHubEl.classList.contains('active') || wheelLock) return;
+      if (Math.abs(e.deltaY) < 12) return;
+      wheelLock = true;
+      stepStack(e.deltaY > 0 ? 1 : -1);
+      setTimeout(() => { wheelLock = false; }, 380);
+    }, { passive: true });
+
+    let touchStartY = 0;
+    let touchStartX = 0;
+    galleryHubEl.addEventListener('touchstart', (e) => {
+      touchStartY = e.touches[0].clientY;
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+
+    galleryHubEl.addEventListener('touchend', (e) => {
+      const dy = touchStartY - e.changedTouches[0].clientY;
+      const dx = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(dy) > 36 || Math.abs(dx) > 36) {
+        const delta = Math.abs(dy) > Math.abs(dx) ? dy : dx;
+        stepStack(delta > 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    /* =========================================================
+       COLLECTION DETAIL: BENTO GRID + LIGHTBOX
+       ========================================================= */
+    function openCollectionDetail(colIdx) {
+      currentCollectionIndex = colIdx;
+      const col = galleryCollections[colIdx];
+      const photos = col.photos || [];
+
+      runCurtainTransition(() => {
+        document.getElementById('colPillTag').textContent = col.tag || 'PHOTOGRAPHY SERIES';
+        document.getElementById('colMainTitle').textContent = col.title;
+        document.getElementById('colDescription').textContent = col.description || '';
+        document.getElementById('colPhotoCount').textContent = `${String(photos.length).padStart(2, '0')} FOTOS`;
+
+        const container = document.getElementById('photoBentoRows');
+        container.innerHTML = '';
+
+        let cursor = 0;
+        let patternStep = 0;
+
+        while (cursor < photos.length) {
+          const remaining = photos.length - cursor;
+          const rowEl = document.createElement('div');
+
+          if (patternStep % 3 === 0 && remaining >= 2) {
+            rowEl.className = 'bento-row-2-asym';
+            appendBentoPhotos(rowEl, photos, cursor, 2);
+            cursor += 2;
+          } else if (patternStep % 3 === 1 && remaining >= 3) {
+            rowEl.className = 'bento-row-3';
+            appendBentoPhotos(rowEl, photos, cursor, 3);
+            cursor += 3;
+          } else if (remaining >= 2) {
+            rowEl.className = 'bento-row-2-asym-rev';
+            appendBentoPhotos(rowEl, photos, cursor, 2);
+            cursor += 2;
+          } else {
+            rowEl.className = 'bento-row-3';
+            appendBentoPhotos(rowEl, photos, cursor, remaining);
+            cursor += remaining;
+          }
+
+          container.appendChild(rowEl);
+          patternStep++;
+        }
+
+        switchView('collection-detail');
+      });
+    }
+
+    function appendBentoPhotos(rowEl, photos, startIdx, count) {
+      for (let i = 0; i < count; i++) {
+        const photoIdx = startIdx + i;
+        const item = photos[photoIdx];
+        const url = typeof item === 'string' ? item : item.url;
+        const caption = typeof item === 'string' ? '' : (item.caption || '');
+
+        const card = document.createElement('div');
+        card.className = 'bento-photo-item';
+        card.innerHTML = `
+          <img src="${url}" alt="${caption || 'Fotografía'}" loading="lazy" />
+          ${caption ? `<div class="bento-photo-meta">${caption}</div>` : ''}
+        `;
+        card.onclick = () => openLightbox(photoIdx);
+        rowEl.appendChild(card);
+      }
+    }
+
+    function openLightbox(photoIdx) {
+      const photos = galleryCollections[currentCollectionIndex].photos || [];
+      if (!photos.length) return;
+      currentLightboxIndex = photoIdx;
+      updateLightboxView();
+      document.getElementById('photoLightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateLightboxView() {
+      const col = galleryCollections[currentCollectionIndex];
+      const photos = col.photos || [];
+      const item = photos[currentLightboxIndex];
+      const url = typeof item === 'string' ? item : item.url;
+      const caption = typeof item === 'string' ? col.title : (item.caption || col.title);
+
+      document.getElementById('lightboxImg').src = url;
+      document.getElementById('lightboxCaption').textContent = `${caption} (${currentLightboxIndex + 1} / ${photos.length})`;
+    }
+
+    function stepLightbox(dir) {
+      const photos = galleryCollections[currentCollectionIndex].photos || [];
+      if (!photos.length) return;
+      currentLightboxIndex = (currentLightboxIndex + dir + photos.length) % photos.length;
+      updateLightboxView();
+    }
+
+    function closeLightbox() {
+      document.getElementById('photoLightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function closeLightboxOnBackdrop(e) {
+      if (e.target.id === 'photoLightbox') closeLightbox();
+    }
+
+    /* =========================================================
+       CASO DE ESTUDIO
+       ========================================================= */
     function openProjectWithCurtain(index) {
+      const rp = document.getElementById('routePill');
+      if (rp) rp.classList.remove('visible');
       const proj = projects[index];
       const nextIdx = (index + 1) % projects.length;
       const nextProj = projects[nextIdx];
@@ -1630,7 +2519,7 @@
     }
 
     /* =========================================================
-       PANEL ADMINISTRADOR
+       PANEL ADMINISTRADOR (PROYECTOS, GALERÍA Y PERFIL)
        ========================================================= */
     function openAdminPanel(skipCurtain = false) {
       if (skipCurtain) {
@@ -1658,6 +2547,8 @@
       document.getElementById('adminDashboardView').style.display = 'block';
       renderAdminProjectList();
       if (projects.length > 0) selectAdminProject(0);
+      renderAdminCollectionList();
+      if (galleryCollections.length > 0) selectAdminCollection(0);
       loadProfileIntoForm();
     }
 
@@ -1668,11 +2559,15 @@
 
     function switchAdminTab(tab) {
       document.getElementById('tabProjectsBtn').classList.toggle('active', tab === 'projects');
+      document.getElementById('tabGalleryBtn').classList.toggle('active', tab === 'gallery');
       document.getElementById('tabProfileBtn').classList.toggle('active', tab === 'profile');
+
       document.getElementById('adminTabProjects').style.display = tab === 'projects' ? 'grid' : 'none';
+      document.getElementById('adminTabGallery').style.display = tab === 'gallery' ? 'grid' : 'none';
       document.getElementById('adminTabProfile').style.display = tab === 'profile' ? 'block' : 'none';
     }
 
+    // --- ADMIN PROYECTOS ---
     function renderAdminProjectList() {
       const listEl = document.getElementById('adminProjectList');
       listEl.innerHTML = '';
@@ -1856,6 +2751,168 @@
       showToast('Proyecto eliminado');
     }
 
+    // --- ADMIN GALERÍA (APARTADOS Y FOTOS) ---
+    function renderAdminCollectionList() {
+      const listEl = document.getElementById('adminCollectionList');
+      listEl.innerHTML = '';
+      galleryCollections.forEach((col, idx) => {
+        const item = document.createElement('div');
+        item.className = `admin-proj-item ${idx === editingColIndex ? 'selected' : ''}`;
+        item.innerHTML = `
+          <img src="${col.cover}" alt="${col.title}" />
+          <div>
+            <div style="font-size:10px; color:var(--text-muted);">${col.tag || `0${idx + 1}`} · ${(col.photos || []).length} fotos</div>
+            <div style="font-size:14px; font-weight:500;">${col.title}</div>
+          </div>
+        `;
+        item.onclick = () => selectAdminCollection(idx);
+        listEl.appendChild(item);
+      });
+    }
+
+    function selectAdminCollection(idx) {
+      editingColIndex = idx;
+      const col = galleryCollections[idx];
+      document.getElementById('colEditorHeading').textContent = `Editando Apartado: ${col.title}`;
+      document.getElementById('colEdTitle').value = col.title;
+      document.getElementById('colEdTag').value = col.tag || '';
+      document.getElementById('colEdDesc').value = col.description || '';
+      document.getElementById('colEdCover').value = col.cover || '';
+
+      tempColPhotos = (col.photos || []).map(item =>
+        typeof item === 'string' ? { url: item, caption: '' } : { ...item }
+      );
+      renderAdminColPhotos();
+      renderAdminCollectionList();
+    }
+
+    function renderAdminColPhotos() {
+      const container = document.getElementById('colEdPhotosPreview');
+      container.innerHTML = tempColPhotos.map((item, i) => `
+        <div class="gallery-admin-thumb">
+          <img src="${item.url}" alt="Foto ${i}" />
+          <button type="button" onclick="removeCollectionPhoto(${i})" title="Quitar foto">✕</button>
+          <input
+            type="text"
+            class="gallery-admin-caption-input"
+            placeholder="Nota opcional..."
+            value="${(item.caption || '').replace(/"/g, '&quot;')}"
+            onchange="updateCollectionPhotoCaption(${i}, this.value)"
+          />
+        </div>
+      `).join('');
+    }
+
+    function updateCollectionPhotoCaption(i, val) {
+      if (tempColPhotos[i]) tempColPhotos[i].caption = val.trim();
+    }
+
+    function addCollectionPhotoFromInput() {
+      const urlInput = document.getElementById('colNewPhotoUrl');
+      const capInput = document.getElementById('colNewPhotoCaption');
+      const url = urlInput.value.trim();
+      if (!url) return;
+      tempColPhotos.push({ url, caption: capInput.value.trim() });
+      urlInput.value = '';
+      capInput.value = '';
+      renderAdminColPhotos();
+    }
+
+    function removeCollectionPhoto(i) {
+      tempColPhotos.splice(i, 1);
+      renderAdminColPhotos();
+    }
+
+    async function handleCollectionCoverUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      showToast('Subiendo portada...');
+      const url = await uploadFileToStorage(file);
+      if (url) {
+        document.getElementById('colEdCover').value = url;
+        showToast('Portada de apartado lista');
+      }
+    }
+
+    async function handleCollectionPhotosUpload(e) {
+      const files = Array.from(e.target.files);
+      if (!files.length) return;
+      showToast(`Subiendo ${files.length} fotografía(s)...`);
+      for (const file of files) {
+        const url = await uploadFileToStorage(file);
+        if (url) tempColPhotos.push({ url, caption: '' });
+      }
+      renderAdminColPhotos();
+      showToast('Fotografías agregadas');
+    }
+
+    async function saveCurrentCollection() {
+      const existing = galleryCollections[editingColIndex];
+      const updated = {
+        ...existing,
+        sort_order: editingColIndex + 1,
+        title: document.getElementById('colEdTitle').value.trim() || 'Sin título',
+        tag: document.getElementById('colEdTag').value.trim(),
+        description: document.getElementById('colEdDesc').value.trim(),
+        cover: document.getElementById('colEdCover').value.trim(),
+        photos: tempColPhotos
+      };
+
+      if (db) {
+        const payload = { ...updated };
+        if (typeof payload.id === 'string' && !payload.id.includes('-')) delete payload.id;
+        const { data, error } = await db.from('portfolio_gallery_collections').upsert(payload).select().single();
+        if (error) {
+          showToast('Error al guardar en Supabase');
+          return;
+        }
+        galleryCollections[editingColIndex] = data;
+      } else {
+        galleryCollections[editingColIndex] = updated;
+        localStorage.setItem('mp_portfolio_gallery_collections', JSON.stringify(galleryCollections));
+      }
+
+      renderPublicSite();
+      renderGalleryHub();
+      renderAdminCollectionList();
+      showToast('Apartado guardado');
+    }
+
+    function createNewCollection() {
+      const nextNum = String(galleryCollections.length + 1).padStart(2, '0');
+      const newCol = {
+        id: `col-${Date.now()}`,
+        sort_order: galleryCollections.length + 1,
+        tag: `COLLECTION ${nextNum}`,
+        title: "Nuevo Apartado",
+        description: "Descripción de esta serie fotográfica.",
+        cover: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80",
+        photos: []
+      };
+      galleryCollections.push(newCol);
+      selectAdminCollection(galleryCollections.length - 1);
+      showToast('Apartado creado — Guarda para confirmar');
+    }
+
+    async function deleteCurrentCollection() {
+      if (galleryCollections.length <= 1) {
+        showToast('Debe existir al menos 1 apartado');
+        return;
+      }
+      const target = galleryCollections[editingColIndex];
+      if (db && target.id && target.id.includes('-')) {
+        await db.from('portfolio_gallery_collections').delete().eq('id', target.id);
+      }
+      galleryCollections.splice(editingColIndex, 1);
+      localStorage.setItem('mp_portfolio_gallery_collections', JSON.stringify(galleryCollections));
+      editingColIndex = 0;
+      renderPublicSite();
+      renderGalleryHub();
+      selectAdminCollection(0);
+      showToast('Apartado eliminado');
+    }
+
+    // --- ADMIN PROFILE ---
     function loadProfileIntoForm() {
       document.getElementById('profStatementInput').value = profileData.statement;
       document.getElementById('profPortraitInput').value = profileData.portrait;
@@ -1904,6 +2961,9 @@
       showToast('Perfil actualizado');
     }
 
+    /* =========================================================
+       NAVEGACIÓN GENERAL Y TEMA
+       ========================================================= */
     function handleIdentityTap() {
       const btn = document.getElementById('identityBtn');
       if (isTouchDevice()) {
@@ -1928,6 +2988,9 @@
     function switchView(viewName) {
       document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
       document.getElementById(`view-${viewName}`).classList.add('active');
+      if (viewName === 'gallery-hub') {
+        updateStackTransforms();
+      }
     }
 
     function navigateWithCurtain(viewName) {
@@ -1947,8 +3010,7 @@
     function selectFromMenu(viewName) {
       document.getElementById('menuOverlay').classList.remove('open');
       document.body.style.overflow = '';
-      switchView(viewName);
-      window.scrollTo(0, 0);
+      runCurtainTransition(() => switchView(viewName));
     }
 
     function setTheme(mode) {
@@ -1962,6 +3024,17 @@
       const options = { timeZone: 'America/Merida', hour: '2-digit', minute: '2-digit', hour12: false };
       document.getElementById('localClock').textContent = new Intl.DateTimeFormat('es-MX', options).format(now);
     }
+
+    window.addEventListener('keydown', (e) => {
+      if (document.getElementById('photoLightbox').classList.contains('open')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') stepLightbox(1);
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+      } else if (document.getElementById('view-gallery-hub').classList.contains('active')) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') stepStack(1);
+        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') stepStack(-1);
+      }
+    });
 
     window.addEventListener('hashchange', () => {
       if (window.location.hash === '#admin') openAdminPanel();
