@@ -2697,7 +2697,6 @@ function ensureUuid(value) {
         cover: document.getElementById('edCover').value.trim(),
         gallery: tempGallery
       };
-
  if (db) {
   const payload = { ...updated };
   payload.id = ensureUuid(payload.id);
@@ -2708,16 +2707,13 @@ function ensureUuid(value) {
   }
   projects[editingIndex] = data;
 } else {
-  // aquí continúa tu código del else
-      } else {
-        projects[editingIndex] = updated;
-        localStorage.setItem('mp_portfolio_projects', JSON.stringify(projects));
-      }
+  projects[editingIndex] = updated;
+  localStorage.setItem('mp_portfolio_projects', JSON.stringify(projects));
+}
 
-      renderPublicSite();
-      renderAdminProjectList();
-      showToast('Proyecto guardado');
-    }
+renderPublicSite();
+renderAdminProjectList();
+showToast('Proyecto guardado');
 
     function createNewProject() {
       const nextNum = String(projects.length + 1).padStart(2, '0');
