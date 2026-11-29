@@ -1908,7 +1908,13 @@ const ADMIN_PASSWORD = "Divino65";
 
     const isSupabaseConfigured = SUPABASE_URL.startsWith("http") && SUPABASE_ANON_KEY.length > 20;
     const db = isSupabaseConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-
+function ensureUuid(value) {
+  const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  if (typeof value === 'string' && uuidRegex.test(value)) {
+    return value;
+  }
+  return crypto.randomUUID();
+}
     const defaultProjects = [
       {
         id: "dzemul",
