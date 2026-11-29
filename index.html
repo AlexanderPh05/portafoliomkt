@@ -2698,7 +2698,7 @@ function ensureUuid(value) {
         gallery: tempGallery
       };
 
-     if (db) {
+ if (db) {
   const payload = { ...updated };
   payload.id = ensureUuid(payload.id);
   const { data, error } = await db.from('portfolio_projects').upsert(payload).select().single();
@@ -2707,7 +2707,8 @@ function ensureUuid(value) {
     return;
   }
   projects[editingIndex] = data;
-}
+} else {
+  // aquí continúa tu código del else
       } else {
         projects[editingIndex] = updated;
         localStorage.setItem('mp_portfolio_projects', JSON.stringify(projects));
