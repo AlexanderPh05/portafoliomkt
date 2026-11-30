@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<script>if (location.protocol === 'http:' && !/^(localhost|127\.|\[::1\])/.test(location.hostname)) location.replace('https:' + location.href.substring(location.protocol.length));</script>
+<link rel="preconnect" href="https://vlostqvosagmhyzsakdq.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <title>Manuel Pacheco — Mercadólogo Publicista</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -206,6 +211,19 @@ header{position:fixed;top:0;left:0;width:100%;padding:calc(20px + env(safe-area-
 .toast-status{position:fixed;bottom:24px;right:24px;background:var(--text-primary);color:var(--bg-primary);padding:12px 20px;border-radius:999px;font-size:11px;letter-spacing:.05em;text-transform:uppercase;z-index:1000;opacity:0;transform:translateY(10px);transition:all .3s ease;pointer-events:none;max-width:90vw}
 .toast-status.show{opacity:1;transform:translateY(0)}
 
+/* TABLET */
+@media (max-width:1024px){
+header{grid-template-columns:1fr 1.4fr .9fr .7fr}
+.case-meta-grid{grid-template-columns:1fr;gap:32px}
+.profile-bottom-grid{grid-template-columns:1fr;gap:32px}
+.cv-columns{grid-template-columns:repeat(2,1fr)}
+.admin-grid{grid-template-columns:1fr}
+.bento-photo-item{height:340px}
+.menu-overlay{overflow-y:auto;justify-content:flex-start;padding-top:80px}
+.menu-cards-container{grid-template-columns:repeat(2,1fr);max-width:720px}
+.case-bento-grid img,.case-bento-grid video{height:400px}
+.case-bento-grid img:nth-child(even),.case-bento-grid video:nth-child(even){margin-top:60px}
+}
 /* MOVIL */
 @media (max-width:768px){
 header{grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 18px 14px}
@@ -238,6 +256,21 @@ header{grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(14px +
 .menu-cards-container::-webkit-scrollbar{display:none}
 .menu-card{flex:0 0 80vw;max-width:320px;scroll-snap-align:center;padding:20px}
 }
+@media (max-width:480px){
+.view-section{padding-left:14px;padding-right:14px}
+.bento-photo-item{height:240px}
+.case-hero-media{height:38vh}
+.card-stack-stage{width:88vw}
+.gallery-hub-hint{font-size:9px;text-align:center;padding:0 12px}
+.lightbox-bar{flex-direction:column;align-items:flex-start}
+.lightbox-btn{padding:10px 12px}
+.admin-editor-card{padding:18px}
+.upload-row input[type=text]{flex:1 1 100%;max-width:100%!important}
+.toast-status{left:14px;right:14px;text-align:center}
+}
+html{-webkit-text-size-adjust:100%}
+img,video{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -383,6 +416,7 @@ header{grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(14px +
         </div>
         <button class="btn-outline" onclick="exitAdmin()">Ver Portafolio ↗</button>
         <button class="btn-outline" onclick="logoutAdmin()">Cerrar sesión</button>
+        <button class="btn-outline" onclick="optimizeExistingImages()">Optimizar imágenes subidas</button>
       </div>
     </div>
 
@@ -610,14 +644,34 @@ function isVideo(url) {
   if (u.startsWith('data:video')) return true;
   return VIDEO_EXT.test(u.split('?')[0].split('#')[0]);
 }
-function mediaTag(url, alt = '', opts = {}) {
-  const src = esc(url);
-  if (isVideo(url)) {
-    if (opts.controls) return `<video src="${src}" controls autoplay playsinline preload="metadata"></video>`;
-    return `<video src="${src}" muted loop autoplay playsinline preload="metadata" aria-label="${esc(alt)}" onloadedmetadata="this.muted=true;this.play().catch(function(){})"></video>`;
-  }
-  return `<img src="${src}" alt="${esc(alt)}" loading="lazy" />`;
+// Pon en true SOLO si tu plan de Supabase incluye Image Transformations (Pro)
+const USE_IMAGE_TRANSFORM = false;
+function optimizedUrl(url, w) {
+  const u = String(url), m = '/storage/v1/object/public/';
+  if (!USE_IMAGE_TRANSFORM || !u.includes(m) || u.includes('?')) return u;
+  return u.replace(m, '/storage/v1/render/image/public/') + `?width=${w}&quality=75`;
 }
+function mediaTag(url, alt = '', opts = {}) {
+  if (isVideo(url)) {
+    const src = esc(url);
+    if (opts.controls) return `<video src="${src}" controls autoplay playsinline preload="metadata"></video>`;
+    // Los videos solo cargan y se reproducen cuando están visibles en pantalla
+    return `<video data-auto data-src="${src}" muted loop playsinline preload="none" aria-label="${esc(alt)}"></video>`;
+  }
+  return `<img src="${esc(optimizedUrl(url, opts.w || 1400))}" alt="${esc(alt)}" loading="lazy" decoding="async" />`;
+}
+const videoObserver = new IntersectionObserver((entries) => {
+  entries.forEach(({ target: v, isIntersecting }) => {
+    if (isIntersecting) {
+      if (!v.getAttribute('src')) v.src = v.dataset.src;
+      v.muted = true;
+      v.play().catch(() => {});
+    } else if (v.getAttribute('src')) v.pause();
+  });
+}, { rootMargin: '150px' });
+new MutationObserver(() => {
+  document.querySelectorAll('video[data-auto]:not([data-obs])').forEach(v => { v.dataset.obs = '1'; videoObserver.observe(v); });
+}).observe(document.body, { childList: true, subtree: true });
 const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
 function showToast(msg) {
@@ -627,15 +681,29 @@ function showToast(msg) {
   setTimeout(() => el.classList.remove('show'), 2800);
 }
 
+const CACHE_KEY = 'mp_cache_v2';
+function applyData(d) {
+  if (d.projects && d.projects.length) projects = d.projects;
+  if (d.cols && d.cols.length) galleryCollections = d.cols;
+  if (d.profile) profileData = d.profile;
+}
+
 async function loadData() {
+  let cachedStr = null, rendered = false;
   if (db) {
+    // 1) Mostrar al instante lo último que se vio (si existe)
     try {
-      const { data: projRows } = await db.from('portfolio_projects').select('*').order('sort_order', { ascending: true });
-      if (projRows && projRows.length > 0) projects = projRows;
-      const { data: colRows } = await db.from('portfolio_gallery_collections').select('*').order('sort_order', { ascending: true });
-      if (colRows && colRows.length > 0) galleryCollections = colRows;
-      const { data: profRow } = await db.from('portfolio_profile').select('*').eq('id', 1).maybeSingle();
-      if (profRow) profileData = profRow;
+      cachedStr = localStorage.getItem(CACHE_KEY);
+      if (cachedStr) { applyData(JSON.parse(cachedStr)); renderPublicSite(); renderGalleryHub(); rendered = true; }
+    } catch (e) { cachedStr = null; }
+    // 2) Pedir datos frescos a Supabase (3 consultas a la vez)
+    try {
+      const [pr, cr, fr] = await Promise.all([
+        db.from('portfolio_projects').select('*').order('sort_order', { ascending: true }),
+        db.from('portfolio_gallery_collections').select('*').order('sort_order', { ascending: true }),
+        db.from('portfolio_profile').select('*').eq('id', 1).maybeSingle()
+      ]);
+      applyData({ projects: pr.data, cols: cr.data, profile: fr.data });
     } catch (err) { console.error('Error cargando Supabase:', err); }
   }
   if (projects.length === 0) {
@@ -649,8 +717,8 @@ async function loadData() {
   const savedProf = localStorage.getItem('mp_portfolio_profile');
   if (!db && savedProf) profileData = JSON.parse(savedProf);
 
-  renderPublicSite();
-  renderGalleryHub();
+  const freshStr = JSON.stringify({ projects, cols: galleryCollections, profile: profileData });
+  if (!rendered || freshStr !== cachedStr) { renderPublicSite(); renderGalleryHub(); }
   if (window.location.hash === '#admin') openAdminPanel(true);
 }
 
@@ -733,6 +801,7 @@ function renderPublicSite() {
   const cols = [1,2,3,4].map(n => ({ title: profileData[`col${n}_title`], items: profileData[`col${n}_items`] }));
   document.getElementById('profileColumnsView').innerHTML = cols.map(c => `
     <div class="cv-col"><h4>${esc(c.title)}</h4><ul>${(c.items || []).map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
+  if (db) { try { localStorage.setItem(CACHE_KEY, JSON.stringify({ projects, cols: galleryCollections, profile: profileData })); } catch (e) {} }
 }
 
 /* ===== GALERIA HUB ===== */
@@ -1087,6 +1156,31 @@ function addGalleryUrlFromInput() {
 }
 function removeGalleryImage(i) { tempGallery.splice(i, 1); renderAdminGalleryThumbs(); }
 
+// Reduce y convierte a WebP antes de subir (ahorra mucho ancho de banda)
+async function compressImage(file, maxSide = 1920, quality = 0.82) {
+  const original = { blob: file, ext: (file.name.split('.').pop() || 'jpg').toLowerCase(), type: file.type };
+  if (!file.type.startsWith('image/') || /gif|svg/.test(file.type)) return original;
+  try {
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
+    const w = Math.round(bmp.width * scale), h = Math.round(bmp.height * scale);
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    canvas.getContext('2d').drawImage(bmp, 0, 0, w, h);
+    if (bmp.close) bmp.close();
+    const blob = await new Promise(r => canvas.toBlob(r, 'image/webp', quality));
+    if (!blob || blob.type !== 'image/webp' || blob.size >= file.size) return original;
+    return { blob, ext: 'webp', type: 'image/webp' };
+  } catch (e) { return original; }
+}
+
+async function uploadBlobToStorage(blob, ext, type) {
+  const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${ext}`;
+  const { error } = await db.storage.from('portfolio-media').upload(fileName, blob, { contentType: type, cacheControl: '31536000' });
+  if (error) { console.error(error); showToast('Error al subir: ' + error.message); return null; }
+  return db.storage.from('portfolio-media').getPublicUrl(fileName).data.publicUrl;
+}
+
 async function uploadFileToStorage(file) {
   if (!db) {
     return new Promise((resolve) => {
@@ -1096,12 +1190,75 @@ async function uploadFileToStorage(file) {
     });
   }
   if (file.size > 50 * 1024 * 1024) { showToast('Archivo mayor a 50 MB: comprímelo antes de subirlo'); return null; }
-  const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
-  const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${ext}`;
-  const { error } = await db.storage.from('portfolio-media').upload(fileName, file, { contentType: file.type });
-  if (error) { console.error(error); showToast('Error al subir: ' + error.message); return null; }
-  const { data } = db.storage.from('portfolio-media').getPublicUrl(fileName);
-  return data.publicUrl;
+  if (file.type.startsWith('image/')) {
+    const c = await compressImage(file);
+    return uploadBlobToStorage(c.blob, c.ext, c.type);
+  }
+  const ext = (file.name.split('.').pop() || 'mp4').toLowerCase();
+  return uploadBlobToStorage(file, ext, file.type);
+}
+
+// Re-comprime las imágenes que ya subiste (las pesadas) y actualiza los enlaces
+async function optimizeExistingImages() {
+  if (!db) return;
+  if (!confirm('Se comprimirán las imágenes pesadas ya subidas (a WebP, máx. 1920px) y se borrarán los originales. ¿Continuar?')) return;
+  const base = `${SUPABASE_URL}/storage/v1/object/public/portfolio-media/`;
+  const map = new Map();
+  const optimize = async (url) => {
+    if (!url || typeof url !== 'string' || !url.startsWith(base) || isVideo(url) || /\.(gif|svg)$/i.test(url)) return url;
+    if (map.has(url)) return map.get(url);
+    let result = url;
+    try {
+      const res = await fetch(url);
+      if (res.ok) {
+        const blob = await res.blob();
+        if (blob.size >= 300 * 1024) {
+          const file = new File([blob], 'x.' + (blob.type.split('/')[1] || 'jpg'), { type: blob.type });
+          const c = await compressImage(file);
+          if (c.blob !== file && c.blob.size < blob.size * 0.9) result = (await uploadBlobToStorage(c.blob, c.ext, c.type)) || url;
+        }
+      }
+    } catch (e) { console.error(e); }
+    map.set(url, result);
+    return result;
+  };
+  try {
+    showToast('Optimizando imágenes... puede tardar');
+    for (const pr of projects) {
+      pr.cover = await optimize(pr.cover);
+      const g = []; for (const u of (pr.gallery || [])) g.push(await optimize(u)); pr.gallery = g;
+    }
+    for (const col of galleryCollections) {
+      col.cover = await optimize(col.cover);
+      const ph = [];
+      for (const it of (col.photos || [])) {
+        if (typeof it === 'string') ph.push(await optimize(it));
+        else ph.push({ ...it, url: await optimize(it.url) });
+      }
+      col.photos = ph;
+    }
+    profileData.portrait = await optimize(profileData.portrait);
+
+    const changed = [...map.entries()].filter(([a, b]) => a !== b);
+    if (!changed.length) { showToast('Todas tus imágenes ya están optimizadas'); return; }
+
+    for (const pr of projects) { const { error } = await db.from('portfolio_projects').upsert({ id: pr.id, cover: pr.cover, gallery: pr.gallery }); if (error) throw error; }
+    for (const col of galleryCollections) { const { error } = await db.from('portfolio_gallery_collections').upsert({ id: col.id, cover: col.cover, photos: col.photos }); if (error) throw error; }
+    { const { error } = await db.from('portfolio_profile').upsert({ id: 1, portrait: profileData.portrait }); if (error) throw error; }
+
+    // Solo se borran los originales cuando todo se guardó bien
+    const oldPaths = changed.map(([a]) => decodeURIComponent(a.slice(base.length).split('?')[0]));
+    await db.storage.from('portfolio-media').remove(oldPaths);
+
+    renderPublicSite(); renderGalleryHub();
+    selectAdminProject(Math.min(editingIndex, projects.length - 1));
+    selectAdminCollection(Math.min(editingColIndex, galleryCollections.length - 1));
+    loadProfileIntoForm();
+    showToast(`Listo: ${changed.length} imagen(es) optimizada(s)`);
+  } catch (err) {
+    console.error(err);
+    showToast('Error al optimizar: ' + (err.message || err));
+  }
 }
 
 async function handleCoverUpload(e) {
